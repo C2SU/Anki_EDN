@@ -1,25 +1,25 @@
 # Témoignages
 
-Retours d'expérience d'étudiants ayant préparé les EDN avec le paquet **Anki EDN** (issu du travail de Léo Picat).
+Retours d'expérience d'étudiants ayant préparé les EDN avec le paquet **Anki EDN**.
 
 <div class="testimonial-cta">
   <p>Vous avez utilisé le paquet pour les EDN ou les ECOS ? Partagez votre méthode et votre retour avec les prochains externes.</p>
   <a class="testimonial-cta-link" href="https://docs.google.com/forms/d/1PHbtcHt2ic8kZohAsYkqeX1UumyBe4jr__mWBnU3qN4/viewform" target="_blank" rel="noopener">Ajouter mon témoignage</a>
 </div>
 
-## En bref (2 retours)
+## En bref (3 retours)
 
 <div class="testimonial-summary">
   <div class="testimonial-stat">
-  <span class="testimonial-stat-value">4/5 &amp; 5/5</span>
-  <span class="testimonial-stat-label">Efficacité perçue (2/2)</span>
+  <span class="testimonial-stat-value">4 – 5 / 5</span>
+  <span class="testimonial-stat-label">Efficacité perçue (3/3)</span>
   </div>
   <div class="testimonial-stat">
-  <span class="testimonial-stat-value">1 – 2 h</span>
+  <span class="testimonial-stat-value">1 – 5 h</span>
   <span class="testimonial-stat-label">Temps sur Anki / jour</span>
   </div>
   <div class="testimonial-stat">
-  <span class="testimonial-stat-value">974 &amp; 3000-3500</span>
+  <span class="testimonial-stat-value">974, 1650 &amp; 3000-3500</span>
   <span class="testimonial-stat-label">Classements provisoires EDN</span>
   </div>
 </div>
@@ -70,5 +70,29 @@ Retours d'expérience d'étudiants ayant préparé les EDN avec le paquet **Anki
   <blockquote>
   « Plus de temps passé sur ANKI, Hypocampus dès le S1 de D2 »
   </blockquote>
+  </div>
+</article>
+
+<article class="testimonial-card">
+  <header class="testimonial-header">
+  <h3>Témoignage #3</h3>
+  <div class="testimonial-meta">
+  <span><strong>Classement EDN :</strong> 1650 (dans la spé que je veux)</span>
+  <span><strong>Début :</strong> Début de deuxième D3</span>
+  <span><strong>Temps / jour :</strong> 5 h</span>
+  <span><strong>Cartes / jour :</strong> 300 (6 500 désuspendues au total)</span>
+  <span><strong>Plateformes :</strong> EDN.fr</span>
+  </div>
+  </header>
+  <div class="testimonial-body">
+  <h4>Méthode de travail</h4>
+  <blockquote>
+  « Je lis et comprends l'item, j'active les cartes vraiment nécessaires à retenir, je fais des entraînements quand j'ai le temps. »
+  </blockquote>
+  <h4>Ce que je changerais si je devais recommencer</h4>
+  <blockquote>
+  « J'aurais commencé Anki plus tôt. »
+  </blockquote>
+  <p class="testimonial-footnote"><strong>ECOS :</strong> Je sais pas encore · <strong>Dédicace :</strong> Merci pour votre travail, c'est beau de voir une communauté étudiante qui s'entraide pour le bien commun !</p>
   </div>
 </article>

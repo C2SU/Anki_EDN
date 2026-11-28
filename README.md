@@ -21,24 +21,21 @@ Anki_EDN/
 ├── book.toml          # Configuration mdBook
 ├── src/               # Contenu Markdown du site
 │   ├── SUMMARY.md     # Table des matières / navigation
-│   ├── Introduction.md
-│   ├── installation.md
-│   ├── symboles.md    # Abréviations (!!)
-│   ├── organisation.md
-│   ├── modifier.md    # Comment proposer des modifications
-│   ├── regles_du_deck.md
-│   ├── mises_a_jour.md
+│   ├── Anki_EDN.md    # 1. Démarrer en 5 minutes
+│   ├── personnaliser_reviser.md
+│   ├── faq_depannage.md
+│   ├── mises_a_jour_protection.md
+│   ├── addons.md      # Présentation rapide des add-ons EDN
+│   ├── contribuer.md
+│   ├── temoignages.md
 │   ├── Bonus.md
-│   ├── FAQ.md
-│   ├── inconvenients.md
-│   ├── remerciement.md
-│   ├── to_do.md       # Tâches en attente
-│   └── images/        # Assets visuels
-├── theme/             # CSS/JS personnalisé
-│   ├── custom.css
-│   ├── custom.js
-│   └── favicon.*
-├── book/              # Build de production
+│   ├── mainteneurs.md
+│   ├── missions.md
+│   ├── assets/        # Fichiers téléchargeables (tags, raccourcis.csv)
+│   ├── images/        # Captures et PDF symboles
+│   └── videos/        # Démonstrations vidéo MP4
+├── theme/             # CSS/JS personnalisé et favicon
+├── book/              # Build de production (mdbook build)
 └── serve/             # Build de développement
 ```
 
@@ -101,7 +98,9 @@ Tu colle simplement ton dosser Anki EDN dans le tools.
 
 ## 📜 Licence
 
-Ce projet est sous licence — voir le fichier [LICENSE](LICENSE).
+Les licences sont séparées entre le corpus collaboratif et les outils/tutoriels :
+- **Tutoriel, documentation, thèmes et scripts de ce dépôt (`Anki_EDN`), add-ons et outils associés** : **Copyright © 2024–2026 Angelo Marciszewer — Tous droits réservés** (usage personnel et pédagogique gratuit pour les étudiants ; voir [LICENSE](LICENSE)).
+- **Corpus collaboratif du deck Anki EDN** (distribué séparément via AnkiCollab) : **Creative Commons Attribution - Pas d'Utilisation Commerciale - Partage dans les Mêmes Conditions 4.0 International (`CC BY-NC-SA 4.0`)**.
 
 ---
 

@@ -48,16 +48,30 @@
     }
   };
 
-  // Attacheurs sur les blocs existants
+  // Attacheurs sur les blocs existants + accessibilité clavier
   document.querySelectorAll('.copy-block').forEach(block => {
-    block.addEventListener('click', () => {
+    if (!block.hasAttribute('role')) block.setAttribute('role', 'button');
+    if (!block.hasAttribute('tabindex')) block.setAttribute('tabindex', '0');
+    if (!block.hasAttribute('aria-label')) block.setAttribute('aria-label', 'Copier dans le presse-papiers');
+
+    const handleCopy = () => {
       const codeElement = block.querySelector('code');
       const text = codeElement ? codeElement.innerText.trim() : block.innerText.trim();
       writeText(text, block);
+    };
+
+    if (!block.hasAttribute('onclick')) {
+      block.addEventListener('click', handleCopy);
+    }
+    block.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        handleCopy();
+      }
     });
   });
 
-  // Expose une fonction globale pour supporter onclick inline (installation.md)
+  // Expose une fonction globale pour supporter onclick inline éventuel
   window.copyText = function (el) {
     if (!el) return;
     const block = (el instanceof Element) ? el : document.querySelector(String(el));
@@ -91,11 +105,15 @@ document.querySelectorAll(".gif-wrapper").forEach(wrapper => {
 
   // --- Bouton Play ---
   const btn = document.createElement("button");
+  btn.type = "button";
   btn.className = "gif-btn";
+  btn.setAttribute("aria-label", "Afficher la démonstration vidéo");
+  btn.setAttribute("aria-expanded", "false");
   btn.innerHTML = `
-      <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+      <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M8 5v14l11-7z"/>
       </svg>
+      <span>Démo</span>
     `;
   wrapper.appendChild(btn);
 
@@ -161,11 +179,13 @@ document.querySelectorAll(".gif-wrapper").forEach(wrapper => {
   btn.addEventListener("click", () => {
     if (!isVideoVisible) {
       figure.style.display = "block";
+      btn.setAttribute("aria-expanded", "true");
       video.play().catch(() => { });
       isVideoVisible = true;
     } else {
       video.pause();
       figure.style.display = "none";
+      btn.setAttribute("aria-expanded", "false");
       isVideoVisible = false;
     }
   });
@@ -182,6 +202,7 @@ document.querySelectorAll(".gif-wrapper").forEach(wrapper => {
 /* ==== FOOTER ==== */
 // ancien code remplacé : création directe du footer
 document.addEventListener('DOMContentLoaded', () => {
+  const root = (typeof path_to_root !== "undefined") ? path_to_root : "";
   if (!document.querySelector('.site-footer')) {
     const footer = document.createElement('footer');
     footer.className = 'site-footer';
@@ -190,25 +211,42 @@ document.addEventListener('DOMContentLoaded', () => {
         <p>Site par Angelo MARCIS</p>
         <div class="social-icons">
           <figure>
-            <a href="https://discord.gg/2A7zHAEBYt" target="_blank" aria-label="Discord">
-              <img src="images/discord-logo.svg" alt="Discord" class="social-logo">
+            <a href="https://discord.gg/2A7zHAEBYt" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+              <img src="${root}images/discord-logo.svg" alt="Discord" class="social-logo">
             </a>
             <figcaption>Discord</figcaption>
           </figure>
           <figure>
-            <a href="https://github.com/C2SU/Anki_EDN" target="_blank" aria-label="GitHub">
-              <img src="images/github-logo.svg" alt="GitHub" class="social-logo">
+            <a href="https://github.com/C2SU/Anki_EDN" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <img src="${root}images/github-logo.svg" alt="GitHub" class="social-logo">
             </a>
             <figcaption>GitHub</figcaption>
           </figure>
         </div>
         <p class="footer-contribute">
-          🤝 Ce deck est maintenu par la communauté — 
-          <a href="https://github.com/C2SU/Anki_EDN" target="_blank">contribuez sur GitHub</a> 
+          Ce deck est maintenu par la communauté — 
+          <a href="https://github.com/C2SU/Anki_EDN" target="_blank" rel="noopener noreferrer">contribuez sur GitHub</a> 
           pour l'améliorer !
         </p>
       `;
     document.body.appendChild(footer);
+  }
+
+  // Injection du lien Discord dans la barre latérale gauche (nav#sidebar)
+  const sidebarScrollbox = document.querySelector('#sidebar .sidebar-scrollbox');
+  if (sidebarScrollbox && !document.querySelector('.sidebar-community-box')) {
+    const communityBox = document.createElement('div');
+    communityBox.className = 'sidebar-community-box';
+    communityBox.innerHTML = `
+      <div class="sidebar-community-title">Communauté</div>
+      <a href="https://discord.gg/2A7zHAEBYt" target="_blank" rel="noopener noreferrer" class="sidebar-discord-link">
+        Rejoindre le Discord Anki EDN
+      </a>
+      <a href="https://melodic-sense-18f.notion.site/Missions-prendre-2d4d9253bfce807385c6cf8e08bbe4d6" target="_blank" rel="noopener noreferrer" class="sidebar-secondary-link">
+        Tableau des missions ouvertes
+      </a>
+    `;
+    sidebarScrollbox.appendChild(communityBox);
   }
 
   // Exemple d'ajout sûr dans le <head> (meta)
@@ -218,14 +256,6 @@ document.addEventListener('DOMContentLoaded', () => {
     m.content = 'Pole Info';
     document.head.appendChild(m);
   }
-
-  // Rewrite missions.html link to Notion directly
-  const missionsLinks = document.querySelectorAll('a[href*="missions.html"]');
-  missionsLinks.forEach(link => {
-    link.href = 'https://melodic-sense-18f.notion.site/Missions-prendre-2d4d9253bfce807385c6cf8e08bbe4d6';
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-  });
 });
 
 /* ==== FALLBACK MÉDIAS GLOBAUX ==== */
@@ -244,15 +274,9 @@ document.querySelectorAll("img").forEach(img => {
   img.addEventListener("error", () => showFallback(img));
 });
 
-// Vidéos / audios
-document.querySelectorAll("video, audio").forEach(media => {
-  media.onerror = () => showFallback(media);
-  media.onstalled = () => showFallback(media);
-  setTimeout(() => {
-    if (media.readyState === 0) {
-      showFallback(media);
-    }
-  }, 2000);
+// Vidéos / audios (hors .gif-wrapper qui gère déjà son propre fallback)
+document.querySelectorAll("video:not(.video-anim), audio").forEach(media => {
+  media.addEventListener("error", () => showFallback(media));
 });
 
 /* ==== VARIABLE {{date}} ==== */
@@ -282,12 +306,61 @@ const formattedDate = `${month}/${year}`;
     const nextBtn = container.querySelector('.carousel-next');
     let currentIndex = 0;
     let intervalId;
+    let isPaused = false;
 
     if (slides.length === 0) return;
+
+    if (!container.hasAttribute('tabindex')) container.setAttribute('tabindex', '0');
+    if (prevBtn) {
+      prevBtn.type = 'button';
+      prevBtn.setAttribute('aria-label', 'Image précédente');
+    }
+    if (nextBtn) {
+      nextBtn.type = 'button';
+      nextBtn.setAttribute('aria-label', 'Image suivante');
+    }
+
+    // Indicateurs de position + bouton pause
+    const indicators = document.createElement('div');
+    indicators.className = 'carousel-indicators';
+
+    const dots = Array.from(slides).map((_, i) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', `Afficher la diapositive ${i + 1}`);
+      dot.addEventListener('click', () => {
+        stopAutoPlay();
+        showSlide(i);
+        if (!isPaused) startAutoPlay();
+      });
+      indicators.appendChild(dot);
+      return dot;
+    });
+
+    const pauseBtn = document.createElement('button');
+    pauseBtn.type = 'button';
+    pauseBtn.className = 'carousel-pause-btn';
+    pauseBtn.setAttribute('aria-pressed', 'false');
+    pauseBtn.setAttribute('aria-label', 'Mettre en pause le défilement');
+    pauseBtn.textContent = 'Pause';
+    pauseBtn.addEventListener('click', () => {
+      isPaused = !isPaused;
+      pauseBtn.setAttribute('aria-pressed', String(isPaused));
+      pauseBtn.textContent = isPaused ? 'Lecture' : 'Pause';
+      pauseBtn.setAttribute('aria-label', isPaused ? 'Reprendre le défilement' : 'Mettre en pause le défilement');
+      if (isPaused) stopAutoPlay();
+      else startAutoPlay();
+    });
+    indicators.appendChild(pauseBtn);
+    container.appendChild(indicators);
 
     const showSlide = (index) => {
       slides.forEach((slide, i) => {
         slide.classList.toggle('active', i === index);
+      });
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === index);
       });
       currentIndex = index;
     };
@@ -301,15 +374,15 @@ const formattedDate = `${month}/${year}`;
     };
 
     const startAutoPlay = () => {
-      clearInterval(intervalId); // Ensure no previous interval is running
-      intervalId = setInterval(nextSlide, 12500); // 12.5 seconds
+      if (isPaused) return;
+      clearInterval(intervalId);
+      intervalId = setInterval(nextSlide, 12500);
     };
 
     const stopAutoPlay = () => {
       clearInterval(intervalId);
     };
 
-    // Event Listeners
     if (nextBtn) nextBtn.addEventListener('click', () => {
       stopAutoPlay();
       nextSlide();
@@ -320,6 +393,20 @@ const formattedDate = `${month}/${year}`;
       stopAutoPlay();
       prevSlide();
       startAutoPlay();
+    });
+
+    container.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        stopAutoPlay();
+        nextSlide();
+        startAutoPlay();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stopAutoPlay();
+        prevSlide();
+        startAutoPlay();
+      }
     });
 
     // Pause on hover
@@ -341,6 +428,9 @@ const formattedDate = `${month}/${year}`;
   // Create overlay element
   const overlay = document.createElement('div');
   overlay.className = 'lightbox-overlay';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-modal', 'true');
+  overlay.setAttribute('aria-label', 'Aperçu agrandi de l\'image');
   overlay.style.display = 'none'; // Hidden by default
 
   const imgElement = document.createElement('img');
@@ -348,18 +438,24 @@ const formattedDate = `${month}/${year}`;
   imgElement.style.cursor = 'zoom-in';
 
   const closeBtn = document.createElement('button');
+  closeBtn.type = 'button';
   closeBtn.className = 'lightbox-close';
+  closeBtn.setAttribute('aria-label', 'Fermer l\'aperçu');
   closeBtn.innerHTML = '&times;';
 
   const captionElement = document.createElement('div');
   captionElement.className = 'lightbox-caption';
 
   const prevBtn = document.createElement('button');
+  prevBtn.type = 'button';
   prevBtn.className = 'lightbox-prev';
+  prevBtn.setAttribute('aria-label', 'Image précédente');
   prevBtn.innerHTML = '❮';
 
   const nextBtn = document.createElement('button');
+  nextBtn.type = 'button';
   nextBtn.className = 'lightbox-next';
+  nextBtn.setAttribute('aria-label', 'Image suivante');
   nextBtn.innerHTML = '❯';
 
   overlay.appendChild(imgElement);
@@ -553,25 +649,4 @@ const formattedDate = `${month}/${year}`;
     attachLightbox();
   }
 
-})();
-
-// Event delegation to rewrite any links to missions.html to Notion
-(function() {
-  const notionUrl = 'https://melodic-sense-18f.notion.site/Missions-prendre-2d4d9253bfce807385c6cf8e08bbe4d6';
-  const rewriteLink = (link) => {
-    if (link && link.getAttribute('href') && link.getAttribute('href').includes('missions.html')) {
-      link.href = notionUrl;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-    }
-  };
-
-  document.addEventListener('mouseover', (e) => rewriteLink(e.target.closest('a')));
-  document.addEventListener('focusin', (e) => rewriteLink(e.target.closest('a')));
-  document.addEventListener('click', (e) => {
-    const link = e.target.closest('a');
-    if (link && link.getAttribute('href') && link.getAttribute('href').includes('missions.html')) {
-      rewriteLink(link);
-    }
-  });
 })();

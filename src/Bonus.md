@@ -1,39 +1,16 @@
 # Bonus
-## Voici les outils que notre équipe vous recommande
-### Add‑ons Anki 
-Pour savoir comment installer un add-on, référez-vous au [tuto d'installation](./Anki_EDN.md#première-installation--anki-ankicollab-téléchargement-du-deck-et-add-ons).
+## Voici les outils complémentaires recommandés par notre équipe
 
-<h4>
-  <a href="https://ankiweb.net/shared/info/1674438508">EDN Stat</a> (inclus dans Anki EDN)
-  <span class="copy-block" onclick="copyText(this)"><code>1674438508</code><span class="copy-feedback">Copié</span></span>
-</h4>
+> Les add-ons de l'écosystème Anki EDN (Installer, Lier les cartes, EDN Stat, Diff Hunk, Alerte Fatigue, Image Editor Enhanced, Customize Keyboard Shortcuts, Quick Image Search, Connecteur UNESS) sont présentés sur la page dédiée [Add-ons](./addons.md).
 
-- Accessible dans le menu `Anki EDN > EDN Stat` ou avec le raccourci <kbd>Ctrl</kbd>+<kbd>U</kbd>.
-- **Vue Globale** : progression détaillée par **Items**, **Matières** et **Situations de départ (SDD)**, avec filtres par rangs (`Rang A`, `Rang B`, `Rang C`).
-- **Historique & Prévisions** : fiabilité de rétention par spécialité, volume d'étude et dette de révision (*Backlog*), et **simulation prédictive FSRS**.
+### Add‑ons Anki tiers
+Pour savoir comment installer un add-on, référez-vous au [tuto d'installation](./Anki_EDN.md#installation-en-5-etapes).
 
-<h4>
-  <a href="https://ankiweb.net/shared/info/132168060">Diff Hunk — Anki Import Diff Review</a>
-  <span class="copy-block" onclick="copyText(this)"><code>132168060</code><span class="copy-feedback">Copié</span></span>
-</h4>
-
-- Passerelle d'inspection non destructive pour les mises à jour AnkiCollab et les imports.
-- Validation ou rejet bloc par bloc (<kbd>Tab</kbd>, <kbd>Y</kbd>/<kbd>N</kbd>, <kbd>F2</kbd> tout accepter, <kbd>F3</kbd> tout rejeter, <kbd>F4</kbd> tags seuls), édition manuelle et panneaux latéraux dans l'explorateur (<kbd>Alt</kbd>+<kbd>H</kbd>, <kbd>Alt</kbd>+<kbd>C</kbd>).
-
-
-<h4>
-  <a href="https://ankiweb.net/shared/info/1177622942">Image Editor Enhanced</a>
-  <span class="copy-block" onclick="copyText(this)"><code>1177622942</code><span class="copy-feedback">Copié</span></span>
-</h4>
-
-<h4>
-  Pour les externes compétitifs : <a href="https://ankiweb.net/shared/info/175794613">Anki leaderboard</a> 
-  <span class="copy-block" onclick="copyText(this)"><code>175794613</code><span class="copy-feedback">Copié</span></span>
-  <span class="gif-wrapper" data-video="videos/bonus-leaderboard.mp4" data-video-fallback="videos/bonus-leaderboard.mp4"></span>
-</h4>
+<details>
+<summary><strong>Pour les externes compétitifs : <a href="https://ankiweb.net/shared/info/175794613">Anki leaderboard</a></strong> <span class="copy-block"><code>175794613</code><span class="copy-feedback">Copié</span></span> <span class="gif-wrapper" data-video="videos/bonus-leaderboard.mp4" data-video-fallback="videos/bonus-leaderboard.mp4"></span></summary>
 
 - C'est un classement des utilisateurs du deck, pour se motiver mutuellement.
-- Ouvrez le menu `Leaderboard > Configuration` ou faites <kbd>Alt</kbd>+<kbd>C</kbd> ;
+- Ouvrez le menu `Leaderboard > Configuration` ;
 
   <figure style="width: 300px;">
       <img src="./images/leaderboard_config.png" alt="Menu Leaderboard Configuration"/>
@@ -53,7 +30,10 @@ Pour savoir comment installer un add-on, référez-vous au [tuto d'installation]
           <img src="./images/group.png" alt="Sélection du groupe par défaut"/>
       </figure>
 
-#### Pour optimiser ses réglages : [FSRS helper](https://ankiweb.net/shared/info/759844606) et [Search Stats Extended](https://ankiweb.net/shared/info/1613056169) <span class="copy-block" onclick="copyText(this)">    <code>759844606 1613056169</code><span class="copy-feedback">Copié</span></span> <span class="gif-wrapper" data-video="videos/bonus-fsrs-helper.mp4" data-video-fallback="videos/bonus-fsrs-helper.mp4"></span>
+</details>
+
+<details>
+<summary><strong>Pour optimiser ses réglages : <a href="https://ankiweb.net/shared/info/759844606">FSRS helper</a> et <a href="https://ankiweb.net/shared/info/1613056169">Search Stats Extended</a></strong> <span class="copy-block" onclick="copyText(this)"><code>759844606 1613056169</code><span class="copy-feedback">Copié</span></span> <span class="gif-wrapper" data-video="videos/bonus-fsrs-helper.mp4" data-video-fallback="videos/bonus-fsrs-helper.mp4"></span></summary>
 
 - Addons extrêmement complets, dont nous vous invitons à lire la documentation pour voir ce qu'ils proposent. Ici nous vous expliquerons juste comment optimiser les intervalles de mémoire courte. 
 - Après avoir utilisé le deck pendant au moins quelques jours :
@@ -63,59 +43,82 @@ Pour savoir comment installer un add-on, référez-vous au [tuto d'installation]
       <figure>
       <img src="./images/opti_etapes.png" alt="Optimisation FSRS"/>
       </figure>
-<h4>
-  <a href="https://ankiweb.net/shared/info/724035414">AJT Mortician</a> 
-  <span class="copy-block" onclick="copyText(this)"><code>724035414</code><span class="copy-feedback">Copié</span></span>
-  <span class="gif-wrapper" data-video="videos/bonus-mortician.mp4" data-video-fallback="videos/bonus-mortician.mp4"></span>
-</h4>
 
-- Enterre automatiquement les cartes difficiles pour les revoir le lendemain. Configuration : `AJT > Mortician Options` ou <kbd>Alt</kbd>+<kbd>C</kbd>.
+</details>
+
+<details>
+<summary><strong><a href="https://ankiweb.net/shared/info/1255924302">AJT Mortician</a></strong> <span class="copy-block"><code>1255924302</code><span class="copy-feedback">Copié</span></span> <span class="gif-wrapper" data-video="videos/bonus-mortician.mp4" data-video-fallback="videos/bonus-mortician.mp4"></span></summary>
+
+- Enterre automatiquement les cartes difficiles pour les revoir le lendemain. Configuration : `AJT > Mortician Options`.
 
   <figure style="width: 400px;">
       <img src="./images/mortican.png" alt="Configuration Mortician"/>
   </figure>
 
-#### [FLUX Heatmap & Gamification](https://ankiweb.net/shared/info/161867424) <span class="copy-block" onclick="copyText(this)">    <code>161867424</code>    <span class="copy-feedback">Copié</span></span>
+</details>
+
+<details>
+<summary><strong><a href="https://ankiweb.net/shared/info/161867424">FLUX Heatmap &amp; Gamification</a></strong> <span class="copy-block"><code>161867424</code><span class="copy-feedback">Copié</span></span></summary>
 
 - Affiche votre assiduité sous forme de calendrier (heatmap) détaillée avec prévisions de charge et intègre un système de progression.
 
-#### [Quick Image Search](https://ankiweb.net/shared/info/183246496) <span class="copy-block" onclick="copyText(this)">    <code>183246496</code>    <span class="copy-feedback">Copié</span></span>
+</details>
 
-- Ajoute un bouton dans l'éditeur pour lancer instantanément une recherche Google Images sur le recto de la carte pour ajouter une illustration en un clic.
-
-#### [More Overview Stats 2.1](https://ankiweb.net/shared/info/738807903) <span class="copy-block" onclick="copyText(this)">    <code>738807903</code>    <span class="copy-feedback">Copié</span></span>
+<details>
+<summary><strong><a href="https://ankiweb.net/shared/info/738807903">More Overview Stats 2.1</a></strong> <span class="copy-block"><code>738807903</code><span class="copy-feedback">Copié</span></span></summary>
 
 - Enrichit l'écran d'accueil d'Anki avec des statistiques détaillées sur vos paquets et estime la date de fin d'apprentissage selon votre rythme.
 
-#### [FocusForce](https://ankiweb.net/shared/info/1356589749) <span class="copy-block" onclick="copyText(this)">    <code>1356589749</code>    <span class="copy-feedback">Copié</span></span>
+</details>
+
+<details>
+<summary><strong><a href="https://ankiweb.net/shared/info/1356589749">FocusForce</a></strong> <span class="copy-block"><code>1356589749</code><span class="copy-feedback">Copié</span></span></summary>
 
 - Mode anti-distraction / focus qui verrouille Anki en plein écran ou bloque les applications tierces distrayantes jusqu'à l'atteinte de votre objectif de révision.
 
-#### [Card Info During Review](https://ankiweb.net/shared/info/2179286493) <span class="copy-block" onclick="copyText(this)">    <code>2179286493</code>    <span class="copy-feedback">Copié</span></span>
+</details>
+
+<details>
+<summary><strong><a href="https://ankiweb.net/shared/info/2179254157">Card Info During Review</a></strong> <span class="copy-block"><code>2179254157</code><span class="copy-feedback">Copié</span></span></summary>
 
 - Affiche les statistiques de la carte en temps réel pendant les révisions.
 
-#### [Customize Keyboard Shortcuts Enhanced](https://ankiweb.net/shared/info/353547840) <span class="copy-block" onclick="copyText(this)">    <code>353547840</code>    <span class="copy-feedback">Copié</span></span>
+</details>
 
-- Clavier virtuel interactif centralisant tous les raccourcis d'Anki et des add-ons, avec détection des conflits.
-
-#### [See Previous Card Ratings](https://ankiweb.net/shared/info/1906641654) <span class="copy-block" onclick="copyText(this)">    <code>1906641654</code>    <span class="copy-feedback">Copié</span></span>
+<details>
+<summary><strong><a href="https://ankiweb.net/shared/info/1906641654">See Previous Card Ratings</a></strong> <span class="copy-block"><code>1906641654</code><span class="copy-feedback">Copié</span></span></summary>
 
 - Affiche votre résultat lors de la précédente révision de la carte.
 
-#### [Hierarchical Tags / Colorful Tags](https://ankiweb.net/shared/info/594329289) <span class="copy-block" onclick="copyText(this)">    <code>594329289</code>    <span class="copy-feedback">Copié</span></span>
+</details>
+
+<details>
+<summary><strong><a href="https://ankiweb.net/shared/info/594329289">Hierarchical Tags / Colorful Tags</a></strong> <span class="copy-block"><code>594329289</code><span class="copy-feedback">Copié</span></span></summary>
 
 - Organise et colorise vos tags de manière hiérarchique. Permet de voir les cartes suspendues en mode <span class="notes-anki-button">note</span>.
 
-#### [Pass/Fail](https://ankiweb.net/shared/info/876946123) <span class="copy-block" onclick="copyText(this)">    <code>876946123</code>    <span class="copy-feedback">Copié</span></span>
+</details>
+
+<details>
+<summary><strong><a href="https://ankiweb.net/shared/info/303415230">ReColor Suspended Cards</a></strong> <span class="copy-block"><code>303415230</code><span class="copy-feedback">Copié</span></span></summary>
+
+- Repérage visuel immédiat des cartes suspendues dans l'explorateur.
+
+</details>
+
+<details>
+<summary><strong><a href="https://ankiweb.net/shared/info/876946123">Pass/Fail</a></strong> <span class="copy-block"><code>876946123</code><span class="copy-feedback">Copié</span></span></summary>
 
 - Simplifie l'interface de révision en ne gardant que deux boutons (Échec / Réussite), ce qui permet de réviser plus rapidement tout en restant parfaitement compatible avec l'algorithme FSRS.
 
-#### Avance automatique native, Speed Focus et détection de fatigue <span class="gif-wrapper" data-video="videos/bonus-auto-reveal.mp4" data-video-fallback="videos/bonus-auto-reveal.mp4"></span>
+</details>
 
-La fonction **Avance automatique** est directement intégrée dans les options du paquet (`Options du paquet > Avance automatique`) sans nécessiter d'add-on tiers.
+<details>
+<summary><strong>Avance automatique native</strong> <span class="gif-wrapper" data-video="videos/bonus-auto-reveal.mp4" data-video-fallback="videos/bonus-auto-reveal.mp4"></span></summary>
 
-- **[Alerte Fatigue & Speed Focus](https://ankiweb.net/shared/info/1071808091)** <span class="copy-block" onclick="copyText(this)"><code>1071808091</code><span class="copy-feedback">Copié</span></span> : analyse en temps réel votre vitesse de réponse et votre taux d'erreur par rapport à votre profil historique des 30 derniers jours, propose un auto-calibrage et intègre un mode **auto avance**.
+La fonction **Avance automatique** est directement intégrée dans les options du paquet (`Options du paquet > Avance automatique`) sans nécessiter d'add-on tiers. (Pour aller plus loin avec un cadenceur complet et une alerte fatigue, voir [Alerte Fatigue & Speed Focus](./addons.md#alerte-fatigue).)
+
+</details>
 
 ### WorkFlow
 #### Nos techniques pour gagner du temps sur le deck
@@ -136,7 +139,7 @@ Dans `Préférences > Révision` (<kbd>Ctrl</kbd>+<kbd>P</kbd> / <kbd>Cmd</kbd>+
 ### IA basées sur les référentiels
 - [OpenEvidence](https://www.openevidence.com) : moteur d'IA clinique gratuit pour les soignants et étudiants en médecine avec liens directs vers la littérature internationale de référence (NEJM, JAMA, The Lancet, BMJ).
 - [PulseLife](https://www.pulselife.com/fr).
-- [EDN GTP](https://chatgpt.com/g/g-nw9p7oAPP-edn-gpt)
+- [EDN GPT](https://chatgpt.com/g/g-nw9p7oAPP-edn-gpt)
 - [EDN AI](https://chatgpt.com/g/g-XMpoZ4ivr-edn-ai)
 - [DP EDN](https://chatgpt.com/g/g-sxGvTtmZ0-dossiers-progressifs-pour-l-edn)
 
@@ -195,7 +198,7 @@ Dans `Préférences > Révision` (<kbd>Ctrl</kbd>+<kbd>P</kbd> / <kbd>Cmd</kbd>+
   - [Docn'roll — néphrologie](https://www.youtube.com/results?search_query=Docn%27roll+nephrologie)
   - [Linexplain — rappels thérapeutiques](https://www.youtube.com/results?search_query=Linexplain)
   - [Docteur Par Coeur — Bactéries / Antibio](https://www.youtube.com/watch?v=LJ1jJbRaTcg&list=PLz3OcroAK7ew7wc5670lHEN3W-aSXVUg-)
-  - [Docteur astuce — mémotechniques](https://www.youtube.com/@DrAstuce/playlists)
+  - [Docteur astuce — mnémotechniques](https://www.youtube.com/@DrAstuce/playlists)
   - Hémato — Hémostase :
     - [Vidéo 1 — Hémostase primaire](https://www.youtube.com/watch?v=4VhsNuK0OgY)
     - [Vidéo 2 — Coagulation](https://www.youtube.com/watch?v=SGzp9wqeu84)

@@ -51,6 +51,11 @@ Quatre types de notes principaux (`-EDN-Picat-*`) sont utilisés :
 </figure>
 
 <figure>
+    <img src="./images/paquet-edn-exemple-semiologie.png" alt="Type de note Sémiologie"/>
+    <figcaption>Type de note Sémiologie : associe une illustration clinique ou d'imagerie à son nom et sa description.</figcaption>
+</figure>
+
+<figure>
     <img src="./images/paquet-edn-exemple-indice.png" alt="Accord volontairement neutre en texte à trous"/>
     <figcaption>Éviter les indices d'accord dans les textes à trous.</figcaption>
 </figure>

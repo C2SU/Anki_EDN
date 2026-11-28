@@ -55,6 +55,11 @@ Pour étudier par item, spécialité ou préparer les ECOS, utilisez les deux ou
 
 Le menu **`Anki EDN > Paramètres EDN...`** centralise vos préférences visuelles et comportementales (synchronisées automatiquement avec AnkiMobile / AnkiDroid via vos médias).
 
+<figure>
+  <img src="./images/paquet-edn-exemple-annales-rangs.png" alt="Repères visuels sur les cartes : étoiles d'annales, pictogrammes et barre de rang"/>
+  <figcaption>Exemple de carte avec barre de rang, pictogrammes de spécialité et étoiles d'annales EDN (★★★).</figcaption>
+</figure>
+
 <details>
 <summary><b>Voir le détail des 3 onglets de Paramètres EDN</b></summary>
 
@@ -88,6 +93,11 @@ Le menu **`Anki EDN > Paramètres EDN...`** centralise vos préférences visuell
 ## Les abréviations et symboles
 
 Les symboles allègent visuellement les cartes pour réviser plus vite. **Pendant vos révisions sur ordinateur, survolez simplement un symbole (`☐`, `◊`, `PDCB`, `∀`, `∃`...) pour afficher sa traduction en infobulle** (réglable dans `Anki EDN > Paramètres EDN... > Réglages Cartes`).
+
+<figure>
+  <img src="./images/paquet-edn-exemple-symboles.png" alt="Infobulle de traduction d'un symbole au survol"/>
+  <figcaption>Aperçu de l'infobulle affichée automatiquement au survol d'un symbole ou d'une abréviation.</figcaption>
+</figure>
 
 <details>
 <summary><b>Consulter le tableau complet et le mémo PDF des symboles</b></summary>

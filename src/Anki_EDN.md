@@ -38,8 +38,16 @@ Ce deck réunit **types de notes multiples** (Basique, Texte à trous, Syndrome,
 <figcaption>Type de note Syndrome pour s'entraîner à la reconnaissance de tableau clinique.</figcaption>
 </figure>
 <figure class="carousel-slide">
+<img src="./images/paquet-edn-exemple-semiologie.png" alt="Exemple de type de note Sémiologie"/>
+<figcaption>Type de note Sémiologie : reconnaissance visuelle d'images cliniques et d'examens.</figcaption>
+</figure>
+<figure class="carousel-slide">
 <img src="./images/paquet-edn-exemple-mnemonics.png" alt="Exemple de champ Mnemonics"/>
 <figcaption>Des mnémoniques pour aider à la rétention.</figcaption>
+</figure>
+<figure class="carousel-slide">
+<img src="./images/paquet-edn-exemple-annales-rangs.png" alt="Étoiles d'annales EDN, pictogrammes de spécialité et barre de rang"/>
+<figcaption>Repères visuels intégrés : étoiles d'annales EDN (★★★), pictogrammes de spécialité et barre de rang.</figcaption>
 </figure>
 <figure class="carousel-slide">
 <img src="./images/paquet-edn-exemple-difficile.png" alt="Mise en évidence des cartes difficiles"/>

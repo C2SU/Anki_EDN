@@ -6,15 +6,11 @@
     <span class="stat-label">cartes</span>
   </div>
   <div class="stat-card">
-    <span class="stat-number">367</span>
-    <span class="stat-label">items EDN couverts</span>
-  </div>
-  <div class="stat-card">
     <span class="stat-number">+1 300</span>
     <span class="stat-label">utilisateurs</span>
   </div>
   <div class="stat-card">
-    <span class="stat-number">+100</span>
+    <span class="stat-number">+300</span>
     <span class="stat-label">contributeurs</span>
   </div>
 </div>
@@ -25,17 +21,19 @@ Ce deck réunit **types de notes multiples** (Basique, Texte à trous, Syndrome,
 
 <div class="carousel-container">
 <button class="carousel-btn carousel-prev">❮</button>
-<figure class="carousel-slide active">
+<div class="carousel-slide active carousel-slide-interactive" data-interactive="true">
+<div id="anki-edn-card-demo" class="anki-demo-root">
+<noscript>
+<figure>
+<img src="./images/paquet-edn-exemple-cartes-liees.png" alt="Exemple de carte sommaire et cartes liées"/>
+</figure>
+</noscript>
+</div>
+<figcaption>Aperçu interactif (mode verso) : survolez un lien pour prévisualiser la carte liée, cliquez pour naviguer — comme avec le greffon Lier les Cartes dans Anki.</figcaption>
+</div>
+<figure class="carousel-slide">
 <img src="./images/tags_ilu.png" alt="Organisation des étiquettes par item et par rang"/>
 <figcaption>Important : il faut lire et comprendre les items avant de débloquer les cartes</figcaption>
-</figure>
-<figure class="carousel-slide">
-<img src="./images/paquet-edn-exemple-cartes-liees.png" alt="Exemple de carte sommaire et cartes liées"/>
-<figcaption>Granulomatose avec polyangéite : une carte sommaire et des cartes liées.</figcaption>
-</figure>
-<figure class="carousel-slide">
-<img src="./images/paquet-edn-exemple-syndrome.png" alt="Exemple de type de note Syndrome"/>
-<figcaption>Type de note Syndrome pour s'entraîner à la reconnaissance de tableau clinique.</figcaption>
 </figure>
 <figure class="carousel-slide">
 <img src="./images/paquet-edn-exemple-semiologie.png" alt="Exemple de type de note Sémiologie"/>

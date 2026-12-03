@@ -34,7 +34,8 @@ Anki_EDN/
 │   ├── assets/        # Fichiers téléchargeables (tags, raccourcis.csv)
 │   ├── images/        # Captures et PDF symboles
 │   └── videos/        # Démonstrations vidéo MP4
-├── theme/             # CSS/JS personnalisé et favicon
+├── theme/             # CSS/JS personnalisé, démo interactive de cartes et favicon
+├── tools/             # Scripts utilitaires (export_demo_cards.py pour générer theme/card-demo-data.js)
 ├── book/              # Build de production (mdbook build)
 └── serve/             # Build de développement
 ```

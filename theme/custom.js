@@ -299,6 +299,10 @@ const formattedDate = `${month}/${year}`;
 
 /* ==== CAROUSEL ==== */
 (function initCarousel() {
+  const prefersReducedMotion =
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   const carousels = document.querySelectorAll('.carousel-container');
   carousels.forEach(container => {
     const slides = container.querySelectorAll('.carousel-slide');
@@ -306,23 +310,35 @@ const formattedDate = `${month}/${year}`;
     const nextBtn = container.querySelector('.carousel-next');
     let currentIndex = 0;
     let intervalId;
-    let isPaused = false;
+    let isPaused = prefersReducedMotion;
 
     if (slides.length === 0) return;
 
     if (!container.hasAttribute('tabindex')) container.setAttribute('tabindex', '0');
     if (prevBtn) {
       prevBtn.type = 'button';
-      prevBtn.setAttribute('aria-label', 'Image précédente');
+      prevBtn.setAttribute('aria-label', 'Diapositive précédente');
     }
     if (nextBtn) {
       nextBtn.type = 'button';
-      nextBtn.setAttribute('aria-label', 'Image suivante');
+      nextBtn.setAttribute('aria-label', 'Diapositive suivante');
     }
 
-    // Indicateurs de position + bouton pause
+    const isSlideInteractive = (index) => {
+      const slide = slides[index];
+      return Boolean(slide && slide.dataset && slide.dataset.interactive === 'true');
+    };
+
+    // Indicateurs de position + contrôles compacts + bouton pause
     const indicators = document.createElement('div');
     indicators.className = 'carousel-indicators';
+
+    const indPrevBtn = document.createElement('button');
+    indPrevBtn.type = 'button';
+    indPrevBtn.className = 'carousel-ind-nav';
+    indPrevBtn.setAttribute('aria-label', 'Diapositive précédente');
+    indPrevBtn.textContent = '❮';
+    indicators.appendChild(indPrevBtn);
 
     const dots = Array.from(slides).map((_, i) => {
       const dot = document.createElement('button');
@@ -338,12 +354,24 @@ const formattedDate = `${month}/${year}`;
       return dot;
     });
 
+    const indNextBtn = document.createElement('button');
+    indNextBtn.type = 'button';
+    indNextBtn.className = 'carousel-ind-nav';
+    indNextBtn.setAttribute('aria-label', 'Diapositive suivante');
+    indNextBtn.textContent = '❯';
+    indicators.appendChild(indNextBtn);
+
+    const counterEl = document.createElement('span');
+    counterEl.className = 'carousel-counter';
+    counterEl.textContent = `1 / ${slides.length}`;
+    indicators.appendChild(counterEl);
+
     const pauseBtn = document.createElement('button');
     pauseBtn.type = 'button';
     pauseBtn.className = 'carousel-pause-btn';
-    pauseBtn.setAttribute('aria-pressed', 'false');
-    pauseBtn.setAttribute('aria-label', 'Mettre en pause le défilement');
-    pauseBtn.textContent = 'Pause';
+    pauseBtn.setAttribute('aria-pressed', String(isPaused));
+    pauseBtn.setAttribute('aria-label', isPaused ? 'Reprendre le défilement' : 'Mettre en pause le défilement');
+    pauseBtn.textContent = isPaused ? 'Lecture' : 'Pause';
     pauseBtn.addEventListener('click', () => {
       isPaused = !isPaused;
       pauseBtn.setAttribute('aria-pressed', String(isPaused));
@@ -355,6 +383,16 @@ const formattedDate = `${month}/${year}`;
     indicators.appendChild(pauseBtn);
     container.appendChild(indicators);
 
+    const stopAutoPlay = () => {
+      clearInterval(intervalId);
+    };
+
+    const startAutoPlay = () => {
+      if (isPaused || isSlideInteractive(currentIndex)) return;
+      clearInterval(intervalId);
+      intervalId = setInterval(nextSlide, 12500);
+    };
+
     const showSlide = (index) => {
       slides.forEach((slide, i) => {
         slide.classList.toggle('active', i === index);
@@ -363,6 +401,12 @@ const formattedDate = `${month}/${year}`;
         dot.classList.toggle('active', i === index);
       });
       currentIndex = index;
+      counterEl.textContent = `${index + 1} / ${slides.length}`;
+      const interactive = isSlideInteractive(index);
+      container.classList.toggle('is-interactive-slide', interactive);
+      if (interactive) {
+        stopAutoPlay();
+      }
     };
 
     const nextSlide = () => {
@@ -373,39 +417,36 @@ const formattedDate = `${month}/${year}`;
       showSlide((currentIndex - 1 + slides.length) % slides.length);
     };
 
-    const startAutoPlay = () => {
-      if (isPaused) return;
-      clearInterval(intervalId);
-      intervalId = setInterval(nextSlide, 12500);
-    };
-
-    const stopAutoPlay = () => {
-      clearInterval(intervalId);
-    };
-
-    if (nextBtn) nextBtn.addEventListener('click', () => {
-      stopAutoPlay();
-      nextSlide();
-      startAutoPlay();
-    });
-
-    if (prevBtn) prevBtn.addEventListener('click', () => {
+    const handlePrev = () => {
       stopAutoPlay();
       prevSlide();
       startAutoPlay();
-    });
+    };
+
+    const handleNext = () => {
+      stopAutoPlay();
+      nextSlide();
+      startAutoPlay();
+    };
+
+    if (nextBtn) nextBtn.addEventListener('click', handleNext);
+    if (prevBtn) prevBtn.addEventListener('click', handlePrev);
+    indPrevBtn.addEventListener('click', handlePrev);
+    indNextBtn.addEventListener('click', handleNext);
 
     container.addEventListener('keydown', (e) => {
+      if (e.target && e.target.closest && e.target.closest('#anki-edn-card-demo')) {
+        return;
+      }
+      if (e.target && /^(BUTTON|A|INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) {
+        return;
+      }
       if (e.key === 'ArrowRight') {
         e.preventDefault();
-        stopAutoPlay();
-        nextSlide();
-        startAutoPlay();
+        handleNext();
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        stopAutoPlay();
-        prevSlide();
-        startAutoPlay();
+        handlePrev();
       }
     });
 

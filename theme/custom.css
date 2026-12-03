@@ -468,12 +468,18 @@ h1 .gif-btn, h2 .gif-btn, h3 .gif-btn, h4 .gif-btn, h5 .gif-btn, h6 .gif-btn {
 /* ==== CAROUSEL ==== */
 .carousel-container {
     position: relative;
-    max-width: 620px;
+    width: 100%;
+    max-width: 720px;
     margin: 2rem auto;
     overflow: hidden;
-    border-radius: 12px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    border: 1px solid var(--table-border-color, #cbd5e1);
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
     background: var(--bg);
+}
+
+.carousel-container.is-interactive-slide > .carousel-btn {
+    display: none;
 }
 
 .carousel-slide {
@@ -602,6 +608,109 @@ h1 .gif-btn, h2 .gif-btn, h3 .gif-btn, h4 .gif-btn, h5 .gif-btn, h6 .gif-btn {
 
 .carousel-pause-btn:hover {
     border-color: var(--elsevier-blue, #007398);
+}
+
+.carousel-ind-nav {
+    padding: 2px 7px;
+    font-size: 0.78rem;
+    line-height: 1.2;
+    border-radius: 4px;
+    border: 1px solid var(--table-border-color, #cbd5e1);
+    background: var(--bg, transparent);
+    color: var(--fg, inherit);
+    cursor: pointer;
+}
+
+.carousel-ind-nav:hover,
+.carousel-ind-nav:focus-visible {
+    border-color: var(--elsevier-blue, #007398);
+    color: var(--elsevier-blue, #007398);
+}
+
+.carousel-counter {
+    font-size: 0.76rem;
+    opacity: 0.78;
+    font-variant-numeric: tabular-nums;
+    margin-left: 2px;
+}
+
+/* ===============================
+   APERÇU INTERACTIF ANKI EDN
+   =============================== */
+.carousel-slide-interactive figcaption {
+    text-align: center;
+    padding: 10px 16px;
+    font-size: 0.88em;
+    font-style: italic;
+    background: var(--quote-bg, #f8fafc);
+    color: var(--fg, #1e293b);
+    border-top: 1px solid var(--table-border-color, #cbd5e1);
+    margin: 0;
+}
+
+.anki-demo-root {
+    position: relative;
+    width: 100%;
+}
+
+.anki-demo-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--quote-bg, #f8fafc);
+    color: var(--fg, #1e293b);
+    border-bottom: 1px solid var(--table-border-color, #cbd5e1);
+    font-size: 0.84rem;
+}
+
+.anki-demo-toolbar-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.anki-demo-status {
+    font-weight: 600;
+    color: var(--elsevier-blue, #007398);
+    font-size: 0.82rem;
+}
+
+.anki-demo-btn {
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-radius: 4px;
+    border: 1px solid var(--table-border-color, #cbd5e1);
+    background: var(--bg, #ffffff);
+    color: var(--fg, #1e293b);
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.anki-demo-btn:hover:not(:disabled),
+.anki-demo-btn:focus-visible:not(:disabled) {
+    border-color: var(--elsevier-blue, #007398);
+    color: var(--elsevier-blue, #007398);
+}
+
+.anki-demo-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.anki-demo-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 @keyframes fadeEffect {
